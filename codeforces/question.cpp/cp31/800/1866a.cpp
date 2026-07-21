@@ -1,0 +1,18 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+int main(){
+
+ios::sync_with_stdio(false);
+cin.tie(nullptr);
+
+    int n;
+    cin>>n;
+    int mini=INT_MAX;
+    for(int i=0;i<n;i++){
+        int p;cin>>p;
+        mini=min(mini,abs(p));
+    }
+    cout<<mini<<"\n";
+    return 0;
+}

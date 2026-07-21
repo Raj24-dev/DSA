@@ -32,10 +32,7 @@ int main(){
             if(i+2<n){
                 cout<<-1<<endl;
             }
-            else cout<<arr[0]<<" "<<arr[1]<<endl;
-
-            
-        
+            else cout<<arr[0]<<" "<<arr[1]<<endl;       
     }
     return 0;
 }
