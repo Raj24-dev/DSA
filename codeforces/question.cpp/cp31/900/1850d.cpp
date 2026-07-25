@@ -13,15 +13,16 @@ cin.tie(nullptr);
         vector<long long>arr(n);
         for(int i=0;i<n;i++)cin>>arr[i];
         sort(arr.begin(),arr.end());
-        long long maxi=0,l=0;
-        for(int i=0;i<n;i++){
+        long long maxi=1,l=1;
+        for(int i=0;i<n-1;i++){
             if((arr[i+1]-arr[i])<=k)l++;
             else{
                 maxi=max(l,maxi);
-                l=0;
+                l=1;
             }
         }
-        cout<<n-maxi-1<<"\n";
+        maxi = max(maxi, l);
+        cout<<n-maxi<<"\n";
     }
     return 0;
 }
