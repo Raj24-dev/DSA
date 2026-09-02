@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Hole Animation Loop</title>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #050510; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <script type="module">
+        import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.js";
+        
+        // 1. SETUP CORE THREE.JS ENVIRONMENT
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 5;
+
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const clock = new THREE.Clock();
+
+        // 2. MOCK THE MISSING VARIABLES FROM YOUR CODE
+        // We create basic shader materials with the 'uniforms' your code expects
+        const diskMaterial = new THREE.ShaderMaterial({ uniforms: { uTime: { value: 0 } }});
+        const starMaterial = new THREE.ShaderMaterial({ uniforms: { uTime: { value: 0 } }});
+        const eventHorizonMat = new THREE.ShaderMaterial({ 
+            uniforms: { 
+                uTime: { value: 0 }, 
+                uCameraPosition: { value: new THREE.Vector3() } 
+            }
+        });
+        
+        // Mock the black hole mesh and screen position vector
+        const geometry = new THREE.SphereGeometry(1, 32, 32);
+        const material = new THREE.MeshBasicMaterial({ color: 0xff4444, wireframe: true });
+        const blackHoleMesh = new THREE.Mesh(geometry, material);
+        scene.add(blackHoleMesh);
+        
+        const blackHoleScreenPosVec3 = new THREE.Vector3();
+
+        // Mock the lensing pass (Post-processing)
+        const lensingPass = {
+            uniforms: {
+                blackHoleScreenPos: { value: new THREE.Vector2() }
+            }
+        };
+
+        // 3. YOUR EXACT EXTRACTED CODE
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+            const deltaTime = clock.getDelta();
+
+            diskMaterial.uniforms.uTime.value = elapsedTime;
+            starMaterial.uniforms.uTime.value = elapsedTime;
+            eventHorizonMat.uniforms.uTime.value = elapsedTime;
+            eventHorizonMat.uniforms.uCameraPosition.value.copy(camera.position);
+
+            blackHoleScreenPosVec3.copy(blackHoleMesh.position).project(camera);
+            lensingPass.uniforms.blackHoleScreenPos.value.set(
+                (blackHoleScreenPosVec3.x + 1) / 2,
+                (blackHoleScreenPosVec3.y + 1) / 2
+            );
+
+            // Required to actually see the scene
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Handle window resizing
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
