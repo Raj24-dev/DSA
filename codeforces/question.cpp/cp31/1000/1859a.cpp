@@ -13,14 +13,13 @@ cin.tie(nullptr);
         long long k=0;
         int s=INT_MAX;
         while(n--){
-            int p;cin>>p;
-          vector<int>arr(p); 
-          for(int i=0;i<p;i++){
-            int val;cin>>val;
-            if(val<)
-          }
+          vector<int>arr(n); 
+          sort(arr.begin(),arr.end());
+          m=min(m,arr[0]);
+          k+=arr[1];
+          s=min(s,arr[1]);
         }
-        cout<<m+k-s<<"\n";
+        cout<<m+k-s<
     }
     return 0;
 }

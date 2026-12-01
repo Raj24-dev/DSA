@@ -1,0 +1,35 @@
+#include<bits/stdc++.h>
+using namespace std;
+int f(string s,char c){
+    int n=s.size();
+    s+=s;
+    int indx=-1,maxi=0;
+    
+    for(int i=2*n-1;i>=0;i--){
+        if(s[i]=='g')indx=i;
+        if(i<n &&s[i]==c){
+           maxi=max(maxi,indx-i);
+        }
+         
+    }
+
+  return maxi;  
+    
+}
+
+int main(){
+
+ios::sync_with_stdio(false);
+cin.tie(nullptr);
+
+    int t;cin>>t;
+    while(t--){
+    int n;char c;
+    cin>>n>>c;
+    string s;cin>>s;
+    
+    cout<<f(s,c)<<"\n";
+
+}
+    return 0;
+}
